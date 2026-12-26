@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PCU | Asset Details</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            background: #f7f5f6;
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
+        /* HEADER */
+
+        .pcu-header {
+            background: white;
+            padding: 20px 5%;
+            border-bottom: 2px solid #800b35;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand h2 {
+            color: #800b35;
+            margin: 0;
+            font-size: 23px;
+        }
+
+        .brand p {
+            margin: 5px 0 0;
+            color: #888;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        /* PAGE HEADING */
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            color: #800b35;
+            margin-bottom: 8px;
+        }
+
+        .asset-code {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* DETAILS CARD */
+
+        .details-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+
+            box-shadow: 0 3px 15px #0000000d;
+        }
+
+        .section-title {
+            color: #800b35;
+            font-size: 19px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* DETAILS GRID */
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .item {
+            padding: 18px;
+            background: #faf7f8;
+            border: 1px solid #f0e7eb;
+            border-radius: 9px;
+        }
+
+        .label {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 9px;
+        }
+
+        .value {
+            font-size: 16px;
+            font-weight: bold;
+            color: #800b35;
+            overflow-wrap: anywhere;
+        }
+
+        /* QR CODE SECTION */
+
+        .qr-section {
+            text-align: center;
+            margin-top: 35px;
+            padding: 25px;
+            background: #faf7f8;
+            border-radius: 10px;
+            border: 1px solid #f0e7eb;
+        }
+
+        .qr-section h2 {
+            color: #800b35;
+            margin-top: 0;
+        }
+
+        .qr-section img {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        .qr-section p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* BUTTONS */
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #800b35;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background: #a51d4b;
+        }
+
+        .button.secondary {
+            background: #eee8eb;
+            color: #800b35;
+        }
+
+        .button.secondary:hover {
+            background: #e2d5dc;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 600px) {
+
+            .pcu-header {
+                padding: 18px;
+            }
+
+            .brand h2 {
+                font-size: 17px;
+            }
+
+            .container {
+                margin-top: 25px;
+            }
+
+            .details-card {
+                padding: 20px;
+            }
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .qr-section img {
+                width: 150px;
+                height: 150px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- PCU HEADER -->
+
+    <header class="pcu-header">
+
+        <div class="brand">
+
+            <h2>Pimpri Chinchwad University</h2>
+
+            <p>Learn | Grow | Achieve</p>
+
+        </div>
+
+        <a href="/" class="button">
+            Admin Portal
+        </a>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- ASSET HEADING -->
+
+        <section class="page-heading">
+
+            <h1><%= asset.asset_name %></h1>
+
+            <p class="asset-code">
+                Asset ID:
+                <%= asset.asset_code || asset.id %>
+            </p>
+
+        </section>
+
+
+        <!-- ASSET INFORMATION -->
+
+        <section class="details-card">
+
+            <h2 class="section-title">
+                Asset Information
+            </h2>
+
+            <div class="details">
+
+                <div class="item">
+
+                    <div class="label">
+                        Category
+                    </div>
+
+                    <div class="value">
+                        <%= asset.category || "Not provided" %>
+                    </div>
+
+                </div>
+
+
+                <div class="item">
+
+                    <div class="label">
+                        Building
+                    </div>
+
+                    <div class="value">
+                        <%= asset.building || "Not provided" %>
+                    </div>
+
+                </div>
+
+
+                <div class="item">
+
+                    <div class="label">
+                        Department
+                    </div>
+
+                    <div class="value">
+                        <%= asset.department || "Not provided" %>
+                    </div>
+
+                </div>
+
+
+                <div class="item">
+
+                    <div class="label">
+                        Room Number
+                    </div>
+
+                    <div class="value">
+                        <%= asset.room || "Not provided" %>
+                    </div>
+
+                </div>
+
+
+                <div class="item">
+
+                    <div class="label">
+                        Condition
+                    </div>
+
+                    <div class="value">
+                        <%= asset.condition_status || "Not specified" %>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- QR CODE -->
+
+            <div class="qr-section">
+
+                <h2>Asset QR Code</h2>
+
+                <img
+                    src="/asset/<%= asset.id %>/qr"
+                    alt="Asset QR Code"
+                >
+
+                <p>
+                    Scan this QR code to view this asset's details.
+                </p>
+
+            </div>
+
+
+            <!-- NAVIGATION BUTTONS -->
+
+            <div class="actions">
+
+                <a href="/assets" class="button">
+                    ← Back to Assets
+                </a>
+
+                <a href="/" class="button secondary">
+                    Dashboard
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

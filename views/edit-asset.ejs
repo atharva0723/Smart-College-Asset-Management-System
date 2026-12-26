@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PCU | Edit Asset</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #f7f5f6;
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
+        .pcu-header {
+            background: white;
+            padding: 20px 5%;
+            border-bottom: 2px solid #800b35;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand h2 {
+            color: #800b35;
+            margin: 0;
+            font-size: 23px;
+        }
+
+        .brand p {
+            color: #888;
+            margin: 5px 0 0;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .page-heading h1 {
+            color: #800b35;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #777;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #0000000d;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section h2 {
+            color: #800b35;
+            font-size: 19px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 14px;
+            background: white;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #800b35;
+            box-shadow: 0 0 0 2px #800b3515;
+        }
+
+        .button {
+            display: inline-block;
+            background: #800b35;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background: #a51d4b;
+        }
+
+        .button.secondary {
+            background: #eee8eb;
+            color: #800b35;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        @media(max-width: 600px) {
+            .pcu-header {
+                padding: 18px;
+            }
+
+            .brand h2 {
+                font-size: 17px;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="pcu-header">
+        <div class="brand">
+            <h2>Pimpri Chinchwad University</h2>
+            <p>Learn | Grow | Achieve</p>
+        </div>
+
+        <a href="/" class="button">Admin Portal</a>
+    </header>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <h1>Edit Asset Details</h1>
+
+            <p>Update the registered university asset information.</p>
+
+            <p>
+                Asset Code:
+                <strong><%= asset.asset_code || asset.id %></strong>
+            </p>
+        </section>
+
+        <section class="form-card">
+
+            <form action="/edit-asset/<%= asset.id %>" method="POST">
+
+                <!-- BASIC INFORMATION -->
+
+                <div class="form-section">
+                    <h2>Basic Asset Information</h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="asset_name">Asset Name *</label>
+
+                            <input
+                                type="text"
+                                id="asset_name"
+                                name="asset_name"
+                                value="<%= asset.asset_name || '' %>"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Category</label>
+
+                            <select id="category" name="category">
+
+                                <% const categories = [
+                                    "Electronics",
+                                    "Computer Equipment",
+                                    "Laboratory Equipment",
+                                    "Furniture",
+                                    "Other"
+                                ]; %>
+                                <% if (asset.category && !categories.includes(asset.category)) {
+                                    categories.unshift(asset.category);
+                                } %>
+
+                                <% categories.forEach(category => { %>
+                                    <option
+                                        value="<%= category %>"
+                                        <%= asset.category === category ? "selected" : "" %>
+                                    >
+                                        <%= category %>
+                                    </option>
+                                <% }); %>
+
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- SUPPLIER INFORMATION -->
+
+                <div class="form-section">
+                    <h2>Supplier Information</h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="supplier">Supplier Name</label>
+
+                            <input
+                                type="text"
+                                id="supplier"
+                                name="supplier"
+                                value="<%= asset.supplier || '' %>"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="supplier_contact">Supplier Contact</label>
+
+                            <input
+                                type="tel"
+                                id="supplier_contact"
+                                name="supplier_contact"
+                                value="<%= asset.supplier_contact || '' %>"
+                            >
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- PURCHASE INFORMATION -->
+
+                <div class="form-section">
+                    <h2>Purchase Information</h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="purchase_price">Purchase Price (₹)</label>
+
+                            <input
+                                type="number"
+                                id="purchase_price"
+                                name="purchase_price"
+                                min="0"
+                                step="0.01"
+                                value="<%= asset.purchase_price ?? '' %>"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="purchase_date">Purchase Date</label>
+
+                            <input
+                                type="date"
+                                id="purchase_date"
+                                name="purchase_date"
+                                value="<%= asset.purchase_date
+                                    ? String(asset.purchase_date).substring(0, 10)
+                                    : '' %>"
+                            >
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- LOCATION INFORMATION -->
+
+                <div class="form-section">
+                    <h2>Asset Location</h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="building">Building</label>
+
+                            <input
+                                type="text"
+                                id="building"
+                                name="building"
+                                value="<%= asset.building || '' %>"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="department">Department</label>
+
+                            <input
+                                type="text"
+                                id="department"
+                                name="department"
+                                value="<%= asset.department || '' %>"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="room">Room Number</label>
+
+                            <input
+                                type="text"
+                                id="room"
+                                name="room"
+                                value="<%= asset.room || '' %>"
+                            >
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ACTIONS -->
+
+                <div class="form-actions">
+
+                    <button type="submit" class="button">
+                        Update Asset
+                    </button>
+
+                    <a
+                        href="/asset/<%= asset.id %>"
+                        class="button secondary"
+                    >
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+    </main>
+
+</body>
+</html>

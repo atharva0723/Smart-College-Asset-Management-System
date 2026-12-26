@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PCU | Registered Assets</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f7f5f6;
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
+        .pcu-header {
+            background: white;
+            padding: 20px 5%;
+            border-bottom: 2px solid #800b35;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand h2 {
+            color: #800b35;
+            margin: 0;
+            font-size: 23px;
+        }
+
+        .brand p {
+            margin: 5px 0 0;
+            color: #888;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            color: #800b35;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #777;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0000000d;
+            margin-bottom: 25px;
+        }
+
+        .summary-card h3 {
+            margin: 0;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .summary-card h2 {
+            color: #800b35;
+            margin: 10px 0 0;
+            font-size: 30px;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            width: 260px;
+            max-width: 100%;
+            font-size: 14px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #800b35;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background: #a51d4b;
+        }
+
+        .button.secondary {
+            background: #eee8eb;
+            color: #800b35;
+        }
+
+        .button.secondary:hover {
+            background: #e2d5dc;
+        }
+
+        .asset-panel {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 12px #0000000d;
+            overflow-x: auto;
+        }
+
+        .asset-panel h2 {
+            color: #800b35;
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            background: #f8eef2;
+            color: #800b35;
+            text-align: left;
+            padding: 15px 12px;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        tr:hover td {
+            background: #fdf9fb;
+        }
+
+        .asset-code {
+            color: #800b35;
+            font-weight: bold;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .actions .button {
+            padding: 8px 11px;
+            font-size: 12px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 15px;
+            color: #777;
+        }
+
+        .empty-state h2 {
+            color: #800b35;
+        }
+
+        .back-link {
+            margin-top: 25px;
+            display: inline-block;
+        }
+
+        @media(max-width: 600px) {
+            .pcu-header {
+                padding: 18px;
+            }
+
+            .brand h2 {
+                font-size: 18px;
+            }
+
+            .toolbar {
+                flex-direction: column;
+            }
+
+            .search-box {
+                width: auto;
+            }
+
+            .container {
+                margin-top: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PCU HEADER -->
+    <header class="pcu-header">
+        <div class="brand">
+            <h2>Pimpri Chinchwad University</h2>
+            <p>Learn | Grow | Achieve</p>
+        </div>
+
+        <a href="/" class="button">Dashboard</a>
+    </header>
+
+    <main class="container">
+
+        <!-- PAGE TITLE -->
+        <section class="page-heading">
+            <h1>Registered College Assets</h1>
+            <p>View, manage and monitor all university assets.</p>
+        </section>
+
+        <!-- ASSET SUMMARY -->
+        <section class="summary-card">
+            <h3>Total Registered Assets</h3>
+            <h2><%= assets.length %></h2>
+        </section>
+
+        <!-- SEARCH AND ACTIONS -->
+        <div class="toolbar">
+
+            <input
+                type="text"
+                id="assetSearch"
+                class="search-box"
+                placeholder="Search assets..."
+            >
+
+            <a href="/add-asset" class="button">
+                + Add New Asset
+            </a>
+
+        </div>
+
+        <!-- ASSET TABLE -->
+        <section class="asset-panel">
+
+            <h2>All Assets</h2>
+
+            <% if (assets.length === 0) { %>
+
+                <div class="empty-state">
+                    <h2>No Assets Found</h2>
+                    <p>No assets have been registered yet.</p>
+
+                    <a href="/add-asset" class="button">
+                        Register First Asset
+                    </a>
+                </div>
+
+            <% } else { %>
+
+                <table id="assetTable">
+
+                    <thead>
+                        <tr>
+                            <th>Asset Name</th>
+                            <th>Asset Code</th>
+                            <th>Department</th>
+                            <th>Room</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% assets.forEach(asset => { %>
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        <%= asset.asset_name %>
+                                    </strong>
+                                </td>
+
+                                <td class="asset-code">
+                                    <%= asset.asset_code %>
+                                </td>
+
+                                <td>
+                                    <%= asset.department || "Not specified" %>
+                                </td>
+
+                                <td>
+                                    <%= asset.room || "Not specified" %>
+                                </td>
+
+                                <td>
+                                    <div class="actions">
+
+                                        <a
+                                            href="/asset/<%= asset.id %>"
+                                            class="button"
+                                        >
+                                            View
+                                        </a>
+
+                                        <a
+                                            href="/edit-asset/<%= asset.id %>"
+                                            class="button secondary"
+                                        >
+                                            Edit
+                                        </a>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+
+                        <% }) %>
+
+                    </tbody>
+
+                </table>
+
+            <% } %>
+
+        </section>
+
+        <a href="/" class="button secondary back-link">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+    <!-- SEARCH FUNCTION -->
+    <script>
+        const searchInput = document.getElementById("assetSearch");
+        const table = document.getElementById("assetTable");
+
+        if (searchInput && table) {
+            searchInput.addEventListener("input", function () {
+
+                const searchValue = this.value.toLowerCase();
+                const rows = table.querySelectorAll("tbody tr");
+
+                rows.forEach(row => {
+                    const rowText = row.innerText.toLowerCase();
+
+                    row.style.display =
+                        rowText.includes(searchValue) ? "" : "none";
+                });
+
+            });
+        }
+    </script>
+
+</body>
+</html>

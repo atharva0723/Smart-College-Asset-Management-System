@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCU Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .welcome, .stat, .action {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.06);
+        }
+
+        .welcome {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        h2, h3 {
+            color: #163b70;
+        }
+
+        .stat {
+            margin: 25px 0;
+        }
+
+        .stat h1 {
+            font-size: 42px;
+            color: #163b70;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .action {
+            text-decoration: none;
+            color: #163b70;
+        }
+
+        .action:hover {
+            transform: translateY(-3px);
+        }
+
+        button {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="pcu-header">
+    <div class="brand">
+        <img src="/images/collegelogo.png"
+             alt="PCU Logo"
+             class="collegelogo">
+
+        <div class="brand-text">
+            <h1>Pimpri Chinchwad University</h1>
+            <p>Learn | Grow | Achieve</p>
+        </div>
+    </div>
+
+    <div class="system-title">ADMIN PORTAL</div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <div>
+            <h2>Welcome, Administrator!</h2>
+            <p>Manage university assets from your admin dashboard.</p>
+        </div>
+
+        <form action="/admin/logout" method="POST">
+            <button type="submit">Logout</button>
+        </form>
+    </section>
+
+    <section class="stat">
+        <h3>Total Registered Assets</h3>
+        <h1><%= totalAssets %></h1>
+    </section>
+
+    <h2>Asset Management</h2>
+
+    <section class="actions">
+
+        <a href="/add-asset" class="action">
+            <h3>➕ Add New Asset</h3>
+            <p>Register new university equipment.</p>
+        </a>
+
+        <a href="/assets" class="action">
+            <h3>📋 View All Assets</h3>
+            <p>View all registered assets.</p>
+        </a>
+
+        <a href="/" class="action">
+            <h3>🏠 Main Dashboard</h3>
+            <p>Return to the main website.</p>
+        </a>
+
+    </section>
+
+</main>
+
+</body>
+</html>

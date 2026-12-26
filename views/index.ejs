@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PCU | Smart Asset Management</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <header class="pcu-header">
+        <div class="brand">
+            <img src="/images/collegelogo.png"
+                 alt="PCU Logo"
+                 class="collegelogo">
+
+            <div class="brand-text">
+                <h1>Pimpri Chinchwad University</h1>
+                <p>Learn | Grow | Achieve</p>
+            </div>
+        </div>
+
+        <div class="system-title">
+            <span>ADMIN PORTAL</span>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="welcome-section">
+            <div>
+                <p class="welcome-label">
+                    UNIVERSITY ASSET MANAGEMENT
+                </p>
+
+                <h2>Welcome to PCU Asset Portal</h2>
+
+                <p>
+                    Manage, monitor and track university assets
+                    efficiently from one place.
+                </p>
+            </div>
+        </section>
+
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div>
+                    <p>Total Registered Assets</p>
+                    <h2><%= totalAssets %></h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🏛️</div>
+                <div>
+                    <p>Asset Management</p>
+                    <h2>PCU</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📱</div>
+                <div>
+                    <p>QR Code System</p>
+                    <h2>Active</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="dashboard-section">
+
+            <h2>Quick Actions</h2>
+
+            <p class="section-description">
+                Choose an operation to manage university assets.
+            </p>
+
+            <div class="dashboard-actions">
+
+                <a href="/assets" class="dashboard-action">
+                    <div class="action-icon">📋</div>
+                    <h3>View All Assets</h3>
+                    <p>
+                        View all registered university
+                        equipment and their details.
+                    </p>
+                    <span>View Assets →</span>
+                </a>
+
+                <a href="/admin/login" class="dashboard-action">
+                    <div class="action-icon">🔐</div>
+                    <h3>Admin Portal</h3>
+                    <p>
+                        Authorized administrators can
+                        register, update and manage assets.
+                    </p>
+                    <span>Login as Admin →</span>
+                </a>
+
+            </div>
+
+        </section>
+
+        <footer class="pcu-footer">
+            <p>© 2026 Pimpri Chinchwad University</p>
+            <p>Learn | Grow | Achieve</p>
+            <span>Smart College Asset Management System</span>
+        </footer>
+
+    </main>
+
+</body>
+</html>
